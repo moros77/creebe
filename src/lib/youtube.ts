@@ -36,7 +36,6 @@ export const fetchTranscriptText = async (videoId: string) => {
   try {
     const transcript = await YoutubeTranscript.fetchTranscript(videoId, {
       lang: 'en',
-      country: 'US',
     });
 
     if (!transcript || transcript.length === 0) {

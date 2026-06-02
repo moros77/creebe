@@ -15,19 +15,22 @@ const ensureTelegramCredentials = () => {
 
 const createClient = (session?: string) => {
   const { apiId, apiHash } = ensureTelegramCredentials();
-  return new TelegramClient(
-    new StringSession(session ?? ''),
+  const stringSession = new StringSession(session ?? '');
+  const client = new TelegramClient(
+    stringSession,
     apiId,
     apiHash,
     {
       connectionRetries: 5,
     },
   );
+
+  return { client, stringSession };
 };
 
 export const sendLoginCode = async (phoneNumber: string) => {
   const { apiId, apiHash } = ensureTelegramCredentials();
-  const client = createClient();
+  const { client } = createClient();
   await client.connect();
   try {
     return await client.sendCode({ apiId, apiHash }, phoneNumber);
@@ -50,7 +53,7 @@ export const completeLogin = async ({
   password,
 }: CompleteLoginParams) => {
   const credentials = ensureTelegramCredentials();
-  const client = createClient();
+  const { client, stringSession } = createClient();
   await client.connect();
   try {
     try {
@@ -79,7 +82,7 @@ export const completeLogin = async ({
     }
 
     const me = await client.getMe();
-    const sessionString = client.session.save();
+    const sessionString = stringSession.save();
 
     return {
       sessionString,
@@ -99,7 +102,7 @@ type SendSavedMessageParams = {
 };
 
 export const sendSavedMessage = async ({ sessionString, message }: SendSavedMessageParams) => {
-  const client = createClient(sessionString);
+  const { client } = createClient(sessionString);
   await client.connect();
   try {
     const sentMessage = await client.sendMessage('me', {

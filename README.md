@@ -55,6 +55,24 @@ TELEGRAM_API_HASH=""
 | `npm run build` | 프로덕션 빌드 |
 | `npm run lint` | ESLint 검사 |
 | `npm run test` | Vitest 단위 테스트 |
+| `npm run prisma:generate` | Prisma 클라이언트 생성 |
+| `npm run ci` | Prisma 생성 → lint → test → build |
+
+## PR 기반 개발
+
+`main`에는 직접 커밋하지 않고 작업 브랜치에서 변경한 뒤 Pull Request로 병합합니다.
+
+```bash
+git switch main
+git pull --ff-only origin main
+git switch -c feat/short-description
+npm run ci
+git push -u origin feat/short-description
+```
+
+GitHub Actions가 PR마다 `npm run ci`를 실행합니다. Dependabot은 매주 월요일 09:00(Asia/Seoul)에 npm 패키지와 GitHub Actions 업데이트 PR을 생성합니다.
+
+자세한 흐름은 [`CONTRIBUTING.md`](./CONTRIBUTING.md)를 참고하세요.
 
 ## 아키텍처
 
