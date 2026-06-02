@@ -23,7 +23,7 @@
     "react-dom": "19.1.0",
     "telegram": "^2.26.22",
     "youtube-transcript": "^1.2.1",
-    "zod": "^4.1.11"
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
